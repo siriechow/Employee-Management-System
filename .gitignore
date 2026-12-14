@@ -1,0 +1,10 @@
+testdb/
+build/
+*.local
+*.log
+target/
+.maven-cache/
+*.local.ps1
+.env
+.env.*
+client_secret*.json
