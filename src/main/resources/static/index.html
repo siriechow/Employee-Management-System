@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roster · HR workspace</title><link rel="stylesheet" href="/style.css"><script defer src="/excel.js"></script><script defer src="/privacy.js"></script><script defer src="/app.js"></script></head>
+<body>
+<form id="login" hidden><div class="brand"><i>R</i>Roster</div><h1>Welcome back</h1><p>Sign in to your HR workspace.</p>
+<label>Work email or admin username<input name="username" autocomplete="username" required></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+<button class="primary">Sign in &nbsp; →</button><button id="google" type="button">Sign in with Google</button><small id="googleHint"></small><p role="alert"></p></form>
+<div id="shell" hidden>
+<aside><div class="brand"><i>R</i>Roster</div><nav></nav><button id="theme">◐ &nbsp; Toggle theme</button><button id="logout">↪ &nbsp; Sign out</button></aside>
+<main><header><small id="identity"></small><span id="date"></span></header>
+<div class="line"><h1 id="title"></h1><div id="actions"></div></div>
+<div id="content"></div></main></div>
+<dialog><form id="editor"><h2></h2><div id="fields"></div><p role="alert"></p>
+<footer><button type="button" id="cancel">Cancel</button><button class="primary">Save</button></footer></form></dialog>
+<div id="notice" role="status" hidden></div></body></html>

@@ -1,0 +1,27 @@
+CREATE TABLE IF NOT EXISTS employees (
+ id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(80) NOT NULL, email VARCHAR(160) NOT NULL UNIQUE,
+ department VARCHAR(80) NOT NULL, job_title VARCHAR(80) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS departments (name VARCHAR(80) PRIMARY KEY);
+INSERT IGNORE INTO departments SELECT DISTINCT department FROM employees;
+CREATE TABLE IF NOT EXISTS accounts (
+ employee INT PRIMARY KEY REFERENCES employees(id), hash VARCHAR(100) NOT NULL, photo MEDIUMTEXT
+);
+CREATE TABLE IF NOT EXISTS attendance (
+ employee INT, workday DATE, arrival TIME NOT NULL, departure TIME, PRIMARY KEY(employee,workday)
+);
+CREATE TABLE IF NOT EXISTS requests (
+ id INT AUTO_INCREMENT PRIMARY KEY, employee INT, starts DATE, ends DATE, reason VARCHAR(250), status VARCHAR(16) DEFAULT 'Pending'
+);
+CREATE TABLE IF NOT EXISTS payslips (
+ employee INT, period CHAR(7), gross DECIMAL(12,2), deductions DECIMAL(12,2), PRIMARY KEY(employee,period)
+);
+CREATE TABLE IF NOT EXISTS activity (
+ id INT AUTO_INCREMENT PRIMARY KEY, actor VARCHAR(160), event VARCHAR(255), created DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS google_links (
+ employee INT PRIMARY KEY, subject VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin UNIQUE NOT NULL
+);
+CREATE TABLE IF NOT EXISTS encrypted_reasons (
+ request_id INT PRIMARY KEY, payload TEXT NOT NULL
+);
